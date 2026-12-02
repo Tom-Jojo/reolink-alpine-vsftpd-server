@@ -1,10 +1,6 @@
 # Reolink Compatible FTPS Server (vsftpd)
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/joeyjojojr/reolink-alpine-vsftpd-server.svg?logo=docker&logoColor=white&style=flat-square)](https://hub.docker.com/r/joeyjojojr/reolink-alpine-vsftpd-server/)
-[![Docker Stars](https://img.shields.io/docker/stars/joeyjojojr/reolink-alpine-vsftpd-server.svg?logo=docker&logoColor=white&style=flat-square)](https://hub.docker.com/r/joeyjojojr/reolink-alpine-vsftpd-server/)
-[![Docker Image Size](https://img.shields.io/docker/image-size/joeyjojojr/reolink-alpine-vsftpd-server/latest?logo=docker&logoColor=white&style=flat-square)](https://hub.docker.com/r/joeyjojojr/reolink-alpine-vsftpd-server/)
-[![GitHub Stars](https://img.shields.io/github/stars/Tom-Jojo/reolink-alpine-vsftpd-server?logo=github&style=flat-square)](https://github.com/Tom-Jojo/reolink-alpine-vsftpd-server)
-[![GitHub Forks](https://img.shields.io/github/forks/Tom-Jojo/reolink-alpine-vsftpd-server?logo=github&style=flat-square)](https://github.com/Tom-Jojo/reolink-alpine-vsftpd-server/forks)
+[![Docker Pulls](https://img.shields.io/docker/pulls/joeyjojojr/reolink-alpine-vsftpd-server.svg?logo=docker&logoColor=white&style=flat-square)](https://hub.docker.com/r/joeyjojojr/reolink-alpine-vsftpd-server/) [![Docker Stars](https://img.shields.io/docker/stars/joeyjojojr/reolink-alpine-vsftpd-server.svg?logo=docker&logoColor=white&style=flat-square)](https://hub.docker.com/r/joeyjojojr/reolink-alpine-vsftpd-server/) [![Docker Image Size](https://img.shields.io/docker/image-size/joeyjojojr/reolink-alpine-vsftpd-server/latest?logo=docker&logoColor=white&style=flat-square)](https://hub.docker.com/r/joeyjojojr/reolink-alpine-vsftpd-server/) [![GitHub Stars](https://img.shields.io/github/stars/Tom-Jojo/reolink-alpine-vsftpd-server?logo=github&style=flat-square)](https://github.com/Tom-Jojo/reolink-alpine-vsftpd-server) [![GitHub Forks](https://img.shields.io/github/forks/Tom-Jojo/reolink-alpine-vsftpd-server?logo=github&style=flat-square)](https://github.com/Tom-Jojo/reolink-alpine-vsftpd-server/forks)
 
 Small and flexible docker image with vsftpd server modified with optional data channel encryption (default YES for security, but set NO for legacy Reolink cameras compatibility using PROT C instead of PROT P). Fork of https://github.com/delfer/docker-alpine-ftp-server
 
