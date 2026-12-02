@@ -8,17 +8,17 @@ on:
       - Dockerfile
       - start_vsftpd.sh
       - vsftpd.conf
-
   pull_request:
+  schedule:
+    - cron: '0 3 * * 0'   # Every Sunday at 03:00 UTC
+  workflow_dispatch:       # Allows manual trigger from the Actions tab
 
 env:
-  # Image name at Docker Hub — change if you renamed your repo
   IMAGE_NAME: joeyjojojr/reolink-alpine-vsftpd-server
 
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,8 +35,7 @@ jobs:
   push:
     needs: test
     runs-on: ubuntu-latest
-    if: github.event_name == 'push'
-
+    if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,16 +52,16 @@ jobs:
           username: ${{ secrets.DOCKER_HUB_USERNAME }}
           password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
 
-      - name: Build and push (multi-arch for AMD + all common ARM/SBCs)
+      - name: Build and push (multi-arch)
         uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Dockerfile
           platforms: linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64
           push: true
-          tags: |
-            ${{ env.IMAGE_NAME }}:latest
-          # Optional: add standard OCI labels (modern replacement for old label-schema)
+          tags: ${{ env.IMAGE_NAME }}:latest
+          pull: true      # always fetch the newest alpine:latest from the registry
+          no-cache: true  # ignore cached layers, so apk upgrade actually runs
           labels: |
             org.opencontainers.image.source=${{ github.repositoryUrl }}
             org.opencontainers.image.created=${{ github.event.repository.updated_at }}
